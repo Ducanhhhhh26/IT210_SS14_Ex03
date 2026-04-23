@@ -1,0 +1,201 @@
+{
+  "info": {
+    "_postman_id": "flash-sale-iphone15",
+    "name": "Flash Sale iPhone 15 - Concurrency Test",
+    "description": "Collection for testing Flash Sale API with Pessimistic Lock",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Buy Product - Customer 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"customerId\": 101,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Customer 101 buys iPhone 15 - Expected: Success (Stock: 5 → 4)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Product - Customer 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"customerId\": 102,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Customer 102 buys iPhone 15 - Expected: Success (Stock: 4 → 3)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Product - Customer 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"customerId\": 103,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Customer 103 buys iPhone 15 - Expected: Success (Stock: 3 → 2)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Product - Customer 4",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"customerId\": 104,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Customer 104 buys iPhone 15 - Expected: Success (Stock: 2 → 1)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Product - Customer 5",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"customerId\": 105,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Customer 105 buys iPhone 15 - Expected: Success (Stock: 1 → 0)"
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Product - Customer 6 (OUT OF STOCK)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 1,\n    \"customerId\": 106,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Customer 106 tries to buy - Expected: FAILED (HTTP 409) - Stock = 0"
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Product - Invalid Product ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"productId\": 999,\n    \"customerId\": 107,\n    \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders/buy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "buy"]
+        },
+        "description": "Try to buy non-existent product - Expected: FAILED (HTTP 404) - Product not found"
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Order - Example",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/orders/1/cancel",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "orders", "1", "cancel"]
+        },
+        "description": "Cancel order #1 - Stock will be restored (+1)"
+      },
+      "response": []
+    }
+  ]
+}
